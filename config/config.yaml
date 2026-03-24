@@ -1,0 +1,202 @@
+# Postcard Cleaner Configuration
+# =============================
+# Main configuration file for the Postcard Cleaner application.
+# Copy this file to config.local.yaml and modify as needed.
+
+# Application Settings
+app:
+  name: "Postcard Cleaner"
+  version: "1.0.0"
+  debug: false
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+
+# Path Configuration
+paths:
+  # Base directories
+  data_dir: "data"
+  models_dir: "models"
+  output_dir: "output"
+  cache_dir: "data/cache"
+  logs_dir: "data/logs"
+  
+  # Model files
+  postcard_detector_model: "models/postcard_detector_obb.onnx"
+  number_segmentor_model: "models/number_segmentor.onnx"
+  lama_inpaint_model: "models/lama.onnx"
+  lama_small_model: "models/lama_small.onnx"
+
+# GPU Configuration
+gpu:
+  enabled: true
+  device_id: 0
+  memory_fraction: 0.8
+  fallback_to_cpu: true
+
+# Postcard Detection (Stage 1)
+postcard_detection:
+  model_path: "models/postcard_detector_obb.onnx"
+  confidence_threshold: 0.5
+  iou_threshold: 0.45
+  input_size: 1024
+  max_detections: 20
+  
+  # OBB detection settings
+  use_obb: true
+  angle_threshold: 30  # Max rotation angle to consider
+
+# Pairing Configuration (Stage 2)
+pairing:
+  # Scoring weights (must sum to 1.0)
+  size_weight: 0.40
+  aspect_ratio_weight: 0.30
+  proximity_weight: 0.20
+  exclusivity_weight: 0.10
+  
+  # Thresholds
+  auto_approve_threshold: 0.80
+  min_pair_threshold: 0.50
+  
+  # Scanner bed settings
+  scanner_width_mm: 216  # A4 width
+  scanner_height_mm: 297  # A4 height
+
+# Formatting Configuration (Stage 3)
+formatting:
+  # Output settings
+  target_dpi: 300
+  output_format: "jpg"
+  jpeg_quality: 95
+  
+  # Standard postcard dimensions
+  standard_postcard_width_inches: 5.5
+  standard_postcard_height_inches: 3.5
+  
+  # Merge settings
+  gap_pixels: 0  # No gap between front and back
+  gap_color: [255, 255, 255]  # White
+  background_color: [255, 255, 255]  # White
+  
+  # Margin settings
+  default_margin_style: "simple_white"
+  margin_pixels: 50
+
+# Number Detection (Stage 4)
+detection:
+  model_path: "models/number_segmentor.onnx"
+  confidence_threshold: 0.5
+  iou_threshold: 0.45
+  input_size: 1024
+  max_detections: 50
+  
+  # Classification settings
+  pencil_confidence_boost: 0.1  # Boost for pencil classification
+  min_number_area: 100  # Minimum area in pixels
+
+# OCR Configuration
+ocr:
+  enabled: true
+  detector_model: "models/craft.onnx"
+  recognizer_model: "models/crnn.onnx"
+  
+  # Detection settings
+  text_threshold: 0.7
+  link_threshold: 0.4
+  low_text: 0.4
+  
+  # Recognition settings
+  canvas_size: 1280
+  mag_ratio: 1.5
+  
+  # Number filtering
+  min_confidence: 0.7
+  number_patterns:
+    - "^[0-9]+$"  # Pure numbers
+    - "^[0-9\\-]+$"  # Numbers with dashes
+    - "^[0-9\\/]+$"  # Numbers with slashes
+
+# Inpainting Configuration
+inpainting:
+  # Method: "adaptive", "lama", "opencv"
+  method: "adaptive"
+  
+  # LaMa settings
+  lama_model: "models/lama.onnx"
+  lama_small_model: "models/lama_small.onnx"
+  
+  # OpenCV settings
+  opencv_method: "telea"  # "telea" or "ns"
+  opencv_radius: 5
+  
+  # Mask settings
+  mask_dilation: 10
+  complexity_threshold: 0.3
+
+# Processing Configuration
+processing:
+  # Mode: "review", "auto"
+  mode: "review"
+  
+  # Batch settings
+  batch_size: 4
+  max_workers: 2
+  
+  # Auto-approval
+  auto_approve_threshold: 0.95
+  auto_approve_pencil_only: true
+  
+  # Memory management
+  max_memory_percent: 80
+  clear_cache_interval: 10
+
+# GUI Configuration
+gui:
+  theme: "dark"  # "dark" or "light"
+  thumbnail_size: 150
+  preview_max_size: 1200
+  
+  # Window settings
+  remember_position: true
+  remember_size: true
+  
+  # Display settings
+  show_confidence: true
+  show_bounding_boxes: true
+  highlight_pencil: true
+
+# Database Configuration
+database:
+  enabled: true
+  path: "data/postcard_cleaner.db"
+  
+  # Session storage
+  save_sessions: true
+  max_sessions: 100
+
+# Logging Configuration
+logging:
+  # Console logging
+  console:
+    enabled: true
+    level: "INFO"
+    colorize: true
+  
+  # File logging
+  file:
+    enabled: true
+    level: "DEBUG"
+    rotation: "10 MB"
+    retention: "7 days"
+    compression: "gz"
+
+# Export Configuration
+export:
+  # Default export format
+  format: "jpg"
+  quality: 95
+  
+  # Metadata
+  include_metadata: true
+  include_processing_history: false
+  
+  # Naming
+  output_pattern: "{original_name}_cleaned"

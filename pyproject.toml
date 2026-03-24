@@ -1,0 +1,161 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "postcard-cleaner"
+version = "1.0.0"
+description = "AI-powered tool for automatically detecting and removing handwritten numbers from postcard images"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Postcard Cleaner Team", email = "contact@postcardcleaner.dev"}
+]
+keywords = [
+    "postcard",
+    "image-processing",
+    "inpainting",
+    "ocr",
+    "computer-vision",
+    "ai",
+    "deep-learning",
+    "yolo",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+
+dependencies = [
+    "numpy>=1.24.0",
+    "opencv-python>=4.8.0",
+    "Pillow>=10.0.0",
+    "PyQt6>=6.5.0",
+    "PyYAML>=6.0",
+    "python-dotenv>=1.0.0",
+    "loguru>=0.7.0",
+    "colorama>=0.4.6",
+    "SQLAlchemy>=2.0.0",
+    "tqdm>=4.65.0",
+    "onnxruntime-directml>=1.16.0",
+    "scikit-image>=0.21.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "pytest-qt>=4.2.0",
+    "pytest-mock>=3.11.0",
+    "black>=23.7.0",
+    "isort>=5.12.0",
+    "flake8>=6.1.0",
+    "mypy>=1.5.0",
+    "pre-commit>=3.4.0",
+]
+ocr = [
+    "paddleocr>=2.7.0",
+    "paddlepaddle>=2.5.0",
+]
+all = [
+    "postcard-cleaner[dev,ocr]",
+]
+
+[project.scripts]
+postcard-cleaner = "src.main:main"
+
+[project.gui-scripts]
+postcard-cleaner-gui = "src.main:main"
+
+[project.urls]
+Homepage = "https://github.com/matef88/AI-Powered-Postcard-Cleaner-Merger"
+Documentation = "https://github.com/matef88/AI-Powered-Postcard-Cleaner-Merger#readme"
+Repository = "https://github.com/matef88/AI-Powered-Postcard-Cleaner-Merger"
+Issues = "https://github.com/matef88/AI-Powered-Postcard-Cleaner-Merger/issues"
+Changelog = "https://github.com/matef88/AI-Powered-Postcard-Cleaner-Merger/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.yaml", "*.yml", "*.qss", "*.onnx"]
+
+[tool.black]
+line-length = 88
+target-version = ['py310', 'py311', 'py312']
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+    | \.mypy_cache
+    | \.venv
+    | venv
+    | build
+    | dist
+    | data
+    | models
+    | output
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 88
+skip = [".git", ".mypy_cache", ".venv", "build", "dist", "data", "models"]
+known_first_party = ["src"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+exclude = [
+    "build",
+    "dist",
+    "data",
+    "models",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short --strict-markers"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::UserWarning",
+]
+markers = [
+    "slow: marks tests as slow",
+    "gpu: marks tests that require GPU",
+    "gui: marks tests that require GUI",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "tests/*",
+    "*/__pycache__/*",
+    "*/site-packages/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]

@@ -1,0 +1,38 @@
+# Postcard Cleaner - Python Dependencies
+# ======================================
+# Install with: pip install -r requirements.txt
+
+# Core Dependencies
+# -----------------
+numpy>=1.24.0
+opencv-python>=4.8.0
+Pillow>=10.0.0
+
+# GUI Framework
+PyQt6>=6.5.0
+
+# Configuration & Logging
+PyYAML>=6.0
+python-dotenv>=1.0.0
+loguru>=0.7.0
+colorama>=0.4.6
+
+# Database
+SQLAlchemy>=2.0.0
+
+# Progress & CLI
+tqdm>=4.65.0
+
+# GPU Acceleration (Windows DirectML)
+onnxruntime-directml>=1.16.0
+
+# Image Processing
+scikit-image>=0.21.0
+
+# OCR (Optional - for number recognition)
+# paddleocr>=2.7.0
+# paddlepaddle>=2.5.0
+
+# Development Dependencies
+# -----------------------
+# Install with: pip install -r requirements.txt -r requirements-dev.txt
