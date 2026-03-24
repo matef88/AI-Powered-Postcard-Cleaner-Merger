@@ -12,7 +12,7 @@
 [![GPU](https://img.shields.io/badge/GPU-DirectML%20%7C%20CUDA-orange)](https://github.com)
 [![Code Style](https://img.shields.io/badge/Code%20Style-Black-purple)](https://github.com/psf/black)
 
-<img src="2026-03-24_23-07-19.png" alt="Postcard Cleaner Application Screenshot" width="80%">
+<img src="docs\2026-03-24_23-07-19.png" alt="Postcard Cleaner Application Screenshot" width="80%">
 
 </div>
 
