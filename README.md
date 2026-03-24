@@ -334,6 +334,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 **[⬆ Back to Top](#-postcard-cleaner)**
 
-Made with ❤️ by the Postcard Cleaner Team
+Made with ❤️ matef88
 
 </div>
